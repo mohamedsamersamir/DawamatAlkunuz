@@ -1,0 +1,1244 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>دوامة الكنوز | الباسل محمد سمير</title>
+<meta name="author" content="الباسل محمد سمير" />
+<meta name="copyright" content="© 2026 الباسل محمد سمير — جميع حقوق الملكية محفوظة" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  :root{
+    --bg:#06283d; --bg2:#041a2a; --panel:rgba(10,52,77,.82); --panel2:rgba(13,66,97,.9);
+    --ink:#f2f8fb; --muted:#a9c9d8; --gold:#ffc94d; --gold2:#ff9f1c; --line:rgba(160,215,240,.22);
+    --good:#2ee6a8; --bad:#ff6b7a;
+  }
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:"Rubik","Cairo",system-ui,sans-serif; color:var(--ink); min-height:100vh;
+    background:
+      radial-gradient(1100px 600px at 85% -10%, rgba(0,150,199,.35), transparent 60%),
+      radial-gradient(900px 700px at 0% 110%, rgba(0,109,119,.4), transparent 60%),
+      linear-gradient(180deg,var(--bg),var(--bg2));
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    overflow-x:hidden;
+  }
+  .waves{position:fixed; inset:auto 0 0 0; height:180px; pointer-events:none; opacity:.16; z-index:0;}
+  .wrap{position:relative; z-index:1; max-width:1180px; margin:0 auto; padding:14px 14px 28px;}
+  header{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:12px;}
+  .logo{display:flex; align-items:center; gap:11px; margin-inline-end:auto;}
+  .logo .mark{width:46px;height:46px;flex:0 0 46px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.4));}
+  h1{font-family:"Cairo",sans-serif; font-size:clamp(24px,4.5vw,34px); font-weight:900; margin:0; line-height:1.15;}
+  h1 .gold{color:var(--gold);}
+  .tagline{color:var(--muted); font-size:13.5px; margin-top:2px;}
+  .byline{display:inline-flex; align-items:center; gap:6px; margin-top:5px; font-family:"Cairo",sans-serif;
+    font-weight:800; font-size:13px; color:#ffe9b0; background:rgba(255,201,77,.12);
+    border:1px solid rgba(255,201,77,.45); border-radius:999px; padding:2px 11px; white-space:nowrap;}
+  .byline .cdot{width:6px;height:6px;border-radius:50%;background:var(--gold); box-shadow:0 0 8px var(--gold);}
+  .credit{text-align:center; color:var(--muted); font-family:"Cairo",sans-serif; font-weight:700;
+    font-size:13px; line-height:1.8; margin-top:16px; padding-top:12px; border-top:1px solid var(--line);}
+  .credit b{color:var(--gold); font-weight:900;}
+  .sheet .credit{margin-top:18px;}
+  .namepill{display:flex; justify-content:center; margin:-2px 0 14px;}
+  .namepill span{font-family:"Cairo",sans-serif; font-weight:900; font-size:15.5px; color:#3a2400;
+    background:linear-gradient(180deg,#ffd97a,var(--gold2)); border-radius:999px; padding:5px 18px;
+    box-shadow:0 6px 18px rgba(255,159,28,.35); white-space:nowrap;}
+  .hbtn{
+    font-family:"Cairo",sans-serif; font-weight:800; font-size:14px; color:var(--ink);
+    background:var(--panel); border:1px solid var(--line); border-radius:999px;
+    padding:9px 16px; min-height:40px; cursor:pointer; transition:background .15s, transform .1s;
+  }
+  .hbtn:hover{background:var(--panel2);} .hbtn:active{transform:scale(.96);}
+
+  .layout{display:grid; gap:14px; grid-template-columns:340px minmax(0,1fr);
+    grid-template-areas:"scores board" "controls board" "log board"; align-items:start;}
+  .scores{grid-area:scores;} .controls{grid-area:controls;} .logbox{grid-area:log;} .boardcol{grid-area:board;}
+
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:14px;
+    box-shadow:0 12px 30px rgba(0,0,0,.35); backdrop-filter:blur(6px);}
+  .card h2{font-family:"Cairo",sans-serif; font-size:16px; font-weight:900; margin:0 0 10px; display:flex; align-items:center; gap:8px;}
+  .card h2 .dot{width:9px;height:9px;border-radius:50%;background:var(--gold); box-shadow:0 0 10px var(--gold);}
+
+  /* scores */
+  .scoregrid{display:grid; grid-template-columns:1fr 1fr; gap:9px;}
+  .pcard{border:2px solid var(--line); border-radius:14px; padding:9px 11px; background:rgba(4,26,42,.55); position:relative; transition:border-color .2s, box-shadow .2s;}
+  .pcard.active{border-color:var(--pc); box-shadow:0 0 0 2px rgba(255,255,255,.08), 0 6px 18px rgba(0,0,0,.35);}
+  .pcard .prow{display:flex; align-items:center; gap:7px;}
+  .pcard .boatmini{width:26px;height:26px;flex:0 0 26px;}
+  .pcard .pname{font-family:"Cairo",sans-serif; font-weight:800; font-size:14.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .pcard .pscore{margin-inline-start:auto; font-family:"Cairo",sans-serif; font-weight:900; font-size:21px; color:var(--gold); line-height:1;}
+  .pcard .bar{height:6px; border-radius:99px; background:rgba(255,255,255,.12); margin-top:8px; overflow:hidden;}
+  .pcard .bar i{display:block; height:100%; border-radius:99px; background:var(--pc); transition:width .5s ease;}
+  .pcard .shieldtag{position:absolute; top:-9px; inset-inline-start:9px; background:#0b3d5c; border:1px solid var(--line);
+    border-radius:99px; padding:1px 8px; font-size:11px; font-weight:700; color:#9fe8ff; display:none; align-items:center; gap:3px;}
+  .pcard.has-shield .shieldtag{display:inline-flex;}
+  .pcard .turntag{display:none; font-size:11px; font-weight:700; color:var(--good); margin-top:5px;}
+  .pcard.active .turntag{display:block;}
+
+  /* controls */
+  .turnline{display:flex; align-items:center; gap:9px; font-family:"Cairo",sans-serif; font-weight:800; font-size:16.5px; min-height:30px;}
+  .turnline .boatmini{width:32px;height:32px;}
+  .hint{color:var(--muted); font-size:14px; line-height:1.65; min-height:44px; margin:6px 0 10px;}
+  .hint b{color:var(--gold);}
+  .dicerow{display:flex; align-items:center; gap:14px;}
+  .dice{width:74px;height:74px;flex:0 0 74px;background:linear-gradient(145deg,#ffffff,#dbe9f2);border-radius:16px;
+    box-shadow:0 8px 20px rgba(0,0,0,.45), inset 0 -4px 0 rgba(0,60,90,.18); display:grid;
+    grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(3,1fr); padding:11px; direction:ltr;}
+  .dice.rolling{animation:shake .12s infinite;}
+  @keyframes shake{0%{transform:rotate(-7deg) translateY(-2px);}50%{transform:rotate(6deg) translateY(2px);}100%{transform:rotate(-5deg);}}
+  .pip{width:13px;height:13px;border-radius:50%;background:#0a3550;place-self:center;opacity:0;transform:scale(.4);transition:opacity .1s,transform .1s;}
+  .pip.on{opacity:1;transform:scale(1);}
+  .rollbtn{
+    flex:1; font-family:"Cairo",sans-serif; font-weight:900; font-size:19px; color:#3a2400; cursor:pointer;
+    background:linear-gradient(180deg,#ffd97a,var(--gold2)); border:none; border-radius:16px; min-height:62px; padding:10px 14px;
+    box-shadow:0 8px 22px rgba(255,159,28,.35), inset 0 -3px 0 rgba(120,60,0,.35); transition:transform .1s, filter .15s, opacity .15s;
+  }
+  .rollbtn:hover:not(:disabled){filter:brightness(1.06);}
+  .rollbtn:active:not(:disabled){transform:scale(.97);}
+  .rollbtn:disabled{opacity:.45; cursor:default; box-shadow:none;}
+  .stepsbadge{display:none; align-items:center; gap:8px; font-family:"Cairo",sans-serif; font-weight:900; font-size:16px;
+    background:rgba(46,230,168,.14); border:1px solid rgba(46,230,168,.45); color:#b8ffe6; border-radius:14px; padding:12px 14px; flex:1; justify-content:center;}
+  .stepsbadge.show{display:flex;}
+  .stepsbadge .num{font-size:26px; color:var(--good); line-height:1;}
+  .meta{display:flex; flex-wrap:wrap; gap:8px; margin-top:13px;}
+  .chip{display:inline-flex; align-items:center; gap:6px; background:rgba(4,26,42,.6); border:1px solid var(--line);
+    border-radius:999px; padding:6px 12px; font-size:13px; font-weight:700; color:var(--muted);}
+  .chip b{color:var(--ink);}
+  .chip.tide{color:#9fe8ff; border-color:rgba(120,220,255,.45);}
+  .chip.tide .arr{font-size:16px; color:#5fd4ff; display:inline-block; animation:nudge 1.2s ease-in-out infinite;}
+  @keyframes nudge{0%,100%{transform:translateX(0);}50%{transform:translateX(-3px);}}
+
+  /* board */
+  .boardframe{position:relative; border-radius:22px; padding:10px;
+    background:linear-gradient(160deg,#0d4a6e,#07304a 60%,#05263c);
+    border:1px solid rgba(160,215,240,.35); box-shadow:0 22px 50px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.15);}
+  .board{position:relative; width:100%; aspect-ratio:1/1; direction:ltr; border-radius:14px; overflow:hidden;
+    background:#0a5d7d;}
+  .tiles{position:absolute; inset:0; display:grid; grid-template-columns:repeat(8,1fr); grid-template-rows:repeat(8,1fr);}
+  .tile{border:none; padding:0; margin:0; position:relative; cursor:default; display:flex; align-items:center; justify-content:center;
+    background:#0e6e94; min-height:0;}
+  .tile.alt{background:#0b6285;}
+  .tile::after{content:""; position:absolute; inset:0; background:
+    radial-gradient(60% 38% at 30% 22%, rgba(255,255,255,.14), transparent 70%);}
+  .tile .ic{width:72%; height:72%; position:relative; z-index:1; pointer-events:none;}
+  .tile.blocked-reef{background:#0a5573;}
+  .tile.island{background:#e8cf9a;}
+  .tile.island.alt{background:#dec184;}
+  .tile.island::after{background:radial-gradient(70% 60% at 50% 40%, rgba(255,255,255,.35), transparent 70%);}
+  .tile.starttile{box-shadow:inset 0 0 0 3px var(--sc), inset 0 0 22px rgba(0,0,0,.25);}
+  .tile.movable{cursor:pointer; z-index:2;}
+  .tile.movable::before{content:""; position:absolute; inset:7%; border-radius:26%;
+    border:3px solid rgba(255,230,150,.95); background:rgba(255,201,77,.28);
+    box-shadow:0 0 16px rgba(255,201,77,.75); animation:pulseTile .8s ease-in-out infinite; z-index:2;}
+  @keyframes pulseTile{0%,100%{transform:scale(.94); opacity:.85;}50%{transform:scale(1.02); opacity:1;}}
+  .tile.visited::before{content:""; position:absolute; width:22%; height:22%; border-radius:50%;
+    background:rgba(255,255,255,.5); z-index:1;}
+  .pearl{width:44%; height:44%; border-radius:50%; position:relative; z-index:1; pointer-events:none;
+    background:radial-gradient(circle at 32% 28%, #ffffff, #ffe9f4 38%, #f3b8d4 72%, #d98bb4);
+    box-shadow:0 0 14px rgba(255,210,235,.9), 0 3px 6px rgba(0,0,0,.35); animation:pearlGlow 1.6s ease-in-out infinite;}
+  @keyframes pearlGlow{0%,100%{transform:scale(1);}50%{transform:scale(1.1);}}
+  .staric{width:66%;height:66%;z-index:1;pointer-events:none;filter:drop-shadow(0 0 9px rgba(255,201,77,.95));animation:starSpin 5s linear infinite;}
+  @keyframes starSpin{0%{transform:rotate(0) scale(1);}50%{transform:rotate(180deg) scale(1.12);}100%{transform:rotate(360deg) scale(1);}}
+  .whirl{animation:whirlSpin 3.2s linear infinite; transform-origin:center;}
+  @keyframes whirlSpin{to{transform:rotate(360deg);}}
+  .lighthouse{position:absolute; left:50%; top:50%; width:21%; height:21%; transform:translate(-50%,-58%); z-index:3; pointer-events:none;
+    filter:drop-shadow(0 6px 8px rgba(0,0,0,.35));}
+  .beam{position:absolute; left:50%; top:41.5%; width:44%; height:44%; transform:translate(-50%,-50%); z-index:2; pointer-events:none;
+    background:conic-gradient(from 0deg, transparent 0deg, rgba(255,236,170,.20) 14deg, transparent 30deg, transparent 180deg, rgba(255,236,170,.14) 194deg, transparent 210deg);
+    border-radius:50%; animation:beamSpin 9s linear infinite;}
+  @keyframes beamSpin{to{transform:translate(-50%,-50%) rotate(360deg);}}
+  .tidewash{position:absolute; inset:0; z-index:4; pointer-events:none; opacity:0;
+    background:repeating-linear-gradient(90deg, rgba(160,235,255,.0) 0 34px, rgba(160,235,255,.28) 34px 52px);}
+  .tidewash.go{animation:wash 1s ease-in-out;}
+  @keyframes wash{0%{opacity:0; transform:translateX(-46px);}30%{opacity:1;}100%{opacity:0; transform:translateX(46px);}}
+  .tidewash.vert{background:repeating-linear-gradient(0deg, rgba(160,235,255,.0) 0 34px, rgba(160,235,255,.28) 34px 52px);}
+  .tidewash.vert.go{animation:washV 1s ease-in-out;}
+  @keyframes washV{0%{opacity:0; transform:translateY(-46px);}30%{opacity:1;}100%{opacity:0; transform:translateY(46px);}}
+
+  .pawn{position:absolute; width:11.5%; height:11.5%; z-index:6; pointer-events:none;
+    transform:translate(-50%,-54%); transition:left .3s ease, top .3s ease; }
+  .pawn .inner{width:100%;height:100%; filter:drop-shadow(0 5px 6px rgba(0,0,0,.45));}
+  .pawn.active .inner{animation:bob .7s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-9%);}}
+  .pawn .ring{position:absolute; inset:-13%; border-radius:50%; border:3px solid var(--pc); opacity:0;}
+  .pawn.active .ring{opacity:.95; animation:ringPulse .8s ease-in-out infinite;}
+  @keyframes ringPulse{0%,100%{transform:scale(.92);}50%{transform:scale(1.06);}}
+  .pawn .shieldring{position:absolute; inset:-6%; border-radius:50%; border:3px dashed #8fe9ff; opacity:0;
+    box-shadow:0 0 14px rgba(120,225,255,.8);}
+  .pawn.shielded .shieldring{opacity:1; animation:whirlSpin 6s linear infinite;}
+  .pawn.teleporting .inner{animation:tele .45s ease-in-out;}
+  @keyframes tele{0%{transform:scale(1) rotate(0); opacity:1;}50%{transform:scale(.15) rotate(200deg); opacity:.2;}100%{transform:scale(1) rotate(360deg); opacity:1;}}
+  .floattext{position:absolute; z-index:9; transform:translate(-50%,-50%); font-family:"Cairo",sans-serif; font-weight:900;
+    font-size:clamp(16px,3.4vw,24px); color:var(--gold); text-shadow:0 2px 8px rgba(0,0,0,.7); pointer-events:none;
+    animation:floatUp 1.15s ease-out forwards; direction:rtl; white-space:nowrap;}
+  @keyframes floatUp{0%{opacity:0; margin-top:8px;}18%{opacity:1;}100%{opacity:0; margin-top:-52px;}}
+  .banner{position:absolute; top:14px; left:50%; transform:translate(-50%,-16px); z-index:10; direction:rtl;
+    background:rgba(4,30,48,.92); border:1.5px solid var(--gold); color:#fff3d6; font-family:"Cairo",sans-serif; font-weight:900;
+    font-size:clamp(15px,3vw,19px); padding:9px 20px; border-radius:999px; opacity:0; pointer-events:none;
+    transition:opacity .25s, transform .25s; white-space:nowrap; box-shadow:0 10px 26px rgba(0,0,0,.5); max-width:94%;}
+  .banner.show{opacity:1; transform:translate(-50%,0);}
+  .legend{display:flex; flex-wrap:wrap; gap:7px 14px; margin-top:11px; color:var(--muted); font-size:12.5px; font-weight:700;}
+  .legend span{display:inline-flex; align-items:center; gap:5px;}
+  .legend .lic{width:17px;height:17px;display:inline-flex;}
+  .legend .lic svg,.ruleslist .ric svg{width:100%;height:100%;}
+  .lpearl{width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,#f3b8d4 75%);box-shadow:0 0 7px rgba(255,210,235,.9);display:inline-block;}
+
+  .loglist{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:7px; max-height:230px; overflow:auto;}
+  .loglist li{font-size:13.5px; line-height:1.55; color:var(--muted); background:rgba(4,26,42,.5);
+    border:1px solid rgba(160,215,240,.12); border-radius:10px; padding:7px 10px;}
+  .loglist li b{color:var(--ink);}
+  .loglist li:first-child{color:var(--ink); border-color:rgba(255,201,77,.4);}
+
+  /* overlays */
+  .overlay{position:fixed; inset:0; z-index:50; display:none; align-items:center; justify-content:center; padding:16px;
+    background:rgba(2,16,27,.72); backdrop-filter:blur(5px); overflow:auto;}
+  .overlay.show{display:flex;}
+  .sheet{background:linear-gradient(170deg,#0c4464,#072c44); border:1.5px solid rgba(160,215,240,.4); border-radius:24px;
+    max-width:560px; width:100%; padding:24px 22px; box-shadow:0 30px 70px rgba(0,0,0,.6); margin:auto;}
+  .sheet h2{font-family:"Cairo",sans-serif; font-weight:900; font-size:27px; margin:0 0 6px; text-align:center;}
+  .sheet .sub{color:var(--muted); text-align:center; font-size:14.5px; line-height:1.75; margin:0 0 18px;}
+  .optlabel{font-family:"Cairo",sans-serif; font-weight:800; font-size:14.5px; margin:15px 0 8px; color:#cfeaf7;}
+  .seg{display:flex; gap:8px; flex-wrap:wrap;}
+  .seg button{flex:1; min-width:86px; font-family:"Cairo",sans-serif; font-weight:800; font-size:15px; color:var(--muted);
+    background:rgba(4,26,42,.6); border:2px solid var(--line); border-radius:14px; padding:11px 8px; min-height:48px; cursor:pointer; transition:all .15s;}
+  .seg button.sel{color:#3a2400; background:linear-gradient(180deg,#ffd97a,var(--gold2)); border-color:#ffd97a;
+    box-shadow:0 6px 18px rgba(255,159,28,.35);}
+  .bigbtn{width:100%; margin-top:22px; font-family:"Cairo",sans-serif; font-weight:900; font-size:20px; color:#3a2400;
+    background:linear-gradient(180deg,#ffd97a,var(--gold2)); border:none; border-radius:16px; min-height:60px; cursor:pointer;
+    box-shadow:0 10px 26px rgba(255,159,28,.4), inset 0 -3px 0 rgba(120,60,0,.35); transition:transform .1s, filter .15s;}
+  .bigbtn:hover{filter:brightness(1.06);} .bigbtn:active{transform:scale(.98);}
+  .ghostbtn{width:100%; margin-top:10px; font-family:"Cairo",sans-serif; font-weight:800; font-size:16px; color:var(--ink);
+    background:transparent; border:1.5px solid var(--line); border-radius:16px; min-height:50px; cursor:pointer;}
+  .ruleslist{margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:11px;}
+  .ruleslist li{display:flex; gap:11px; align-items:flex-start; font-size:14.5px; line-height:1.75; color:#dceef7;}
+  .ruleslist .ric{width:30px;height:30px;flex:0 0 30px;background:rgba(4,26,42,.65);border:1px solid var(--line);border-radius:9px;
+    display:flex;align-items:center;justify-content:center;padding:4px;}
+  .ruleslist b{color:var(--gold);}
+  .finalscores{display:flex; flex-direction:column; gap:8px; margin-top:14px;}
+  .finalscores .frow{display:flex; align-items:center; gap:10px; background:rgba(4,26,42,.55); border:1px solid var(--line);
+    border-radius:13px; padding:9px 14px; font-family:"Cairo",sans-serif; font-weight:800;}
+  .finalscores .frow .boatmini{width:28px;height:28px;}
+  .finalscores .frow .fscore{margin-inline-start:auto; color:var(--gold); font-size:19px; font-weight:900;}
+  .trophy{width:86px;height:86px;margin:0 auto 6px;display:block;filter:drop-shadow(0 8px 16px rgba(255,180,40,.4));animation:bob 1.4s ease-in-out infinite;}
+  .confetti{position:fixed; top:-16px; z-index:60; width:10px; height:16px; border-radius:3px; pointer-events:none;
+    animation:fall linear forwards;}
+  @keyframes fall{to{transform:translateY(108vh) rotate(720deg); opacity:.85;}}
+
+  @media (max-width:900px){
+    .wrap{padding:10px 10px 24px;}
+    header{gap:8px; margin-bottom:9px;}
+    .logo .mark{width:36px;height:36px;flex-basis:36px;}
+    h1{font-size:22px;}
+    .hbtn{padding:7px 12px; font-size:13px; min-height:37px;}
+    .layout{grid-template-columns:1fr; grid-template-areas:"scores" "board" "controls" "log"; gap:10px;}
+    .card{padding:11px;}
+    .scores h2{display:none;}
+    .scoregrid{grid-template-columns:repeat(auto-fit,minmax(64px,1fr)); gap:6px;}
+    .pcard{padding:7px 7px 8px; border-radius:11px;}
+    .pcard .boatmini{display:none;}
+    .pcard .pname{font-size:12.5px;}
+    .pcard .pscore{font-size:16px;}
+    .pcard .bar{margin-top:5px; height:5px;}
+    .pcard .turntag{display:none !important;}
+    .pcard .shieldtag{font-size:9.5px; padding:0 5px; top:-8px;}
+    .hint{min-height:0; font-size:13.5px;}
+    .dice{width:64px;height:64px;flex-basis:64px;}
+    .rollbtn{min-height:56px; font-size:18px;}
+    .loglist{max-height:170px;}
+    .tagline{display:none;}
+    .byline{font-size:12px; margin-top:3px; padding:1px 9px;}
+    .namepill span{font-size:14px; padding:4px 15px;}
+    .credit{font-size:12px; margin-top:12px;}
+    .legend{font-size:11.5px; gap:5px 10px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .pawn.active .inner,.staric,.whirl,.beam,.pearl,.chip.tide .arr,.trophy{animation:none !important;}
+  }
+</style>
+</head>
+<body>
+<svg class="waves" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0,90 C240,30 480,150 720,90 C960,30 1200,150 1440,90 L1440,180 L0,180 Z" fill="#2aa5c4"/>
+  <path d="M0,130 C260,80 520,180 780,125 C1040,70 1240,165 1440,120 L1440,180 L0,180 Z" fill="#177e9e"/>
+</svg>
+
+<div class="wrap">
+  <header>
+    <div class="logo">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="29" fill="#0a4a6b" stroke="#ffc94d" stroke-width="3"/>
+        <path d="M14 40c6-5 12 3 18-2s12 3 18-2" fill="none" stroke="#5fd4ff" stroke-width="4" stroke-linecap="round"/>
+        <path d="M32 10 L32 34 L46 34 Z" fill="#ff5a5f"/>
+        <path d="M29 16 L29 34 L18 34 Z" fill="#ffd97a"/>
+        <path d="M13 37 L51 37 L45 46 L20 46 Z" fill="#8a5a2b"/>
+        <circle cx="47" cy="15" r="4.5" fill="#ffe9f4"/>
+      </svg>
+      <div>
+        <h1>دوامة <span class="gold">الكنوز</span></h1>
+        <div class="tagline">سباق قوارب بالنرد والمد والجزر، حظ وتخطيط وخطف كنوز من تحت مناخير خصومك</div>
+        <div class="byline"><span class="cdot"></span>لعبة الباسل محمد سمير</div>
+      </div>
+    </div>
+    <button class="hbtn" id="rulesBtn" type="button">القواعد</button>
+    <button class="hbtn" id="soundBtn" type="button">الصوت: يعمل</button>
+    <button class="hbtn" id="newBtn" type="button">لعبة جديدة</button>
+  </header>
+
+  <div class="layout">
+    <section class="card scores" aria-label="النقاط">
+      <h2><span class="dot"></span>سباق الكنوز</h2>
+      <div class="scoregrid" id="scoreGrid"></div>
+    </section>
+
+    <section class="boardcol">
+      <div class="boardframe">
+        <div class="board" id="board" dir="ltr">
+          <div class="tiles" id="tiles"></div>
+          <div class="beam"></div>
+          <svg class="lighthouse" viewBox="0 0 100 120" aria-hidden="true">
+            <path d="M38 118 L44 44 L56 44 L62 118 Z" fill="#f4f7f9"/>
+            <path d="M41.5 92 L58.5 92 L60 106 L40 106 Z" fill="#e63946"/>
+            <path d="M43.6 64 L56.4 64 L57.6 78 L42.4 78 Z" fill="#e63946"/>
+            <rect x="40" y="34" width="20" height="12" rx="2" fill="#22303c"/>
+            <circle cx="50" cy="40" r="4.6" fill="#ffe9a3"/>
+            <path d="M36 34 L50 18 L64 34 Z" fill="#c92a3a"/>
+            <rect x="47" y="12" width="6" height="8" rx="2" fill="#22303c"/>
+          </svg>
+          <div class="tidewash" id="tideWash"></div>
+          <div id="pawnLayer"></div>
+          <div id="floatLayer"></div>
+          <div class="banner" id="banner"></div>
+        </div>
+      </div>
+      <div class="legend" id="legend"></div>
+    </section>
+
+    <section class="card controls" aria-label="التحكم">
+      <div class="turnline" id="turnLine"></div>
+      <p class="hint" id="hint" aria-live="polite"></p>
+      <div class="dicerow">
+        <div class="dice" id="dice" aria-label="النرد"></div>
+        <button class="rollbtn" id="rollBtn" type="button">ارم النرد</button>
+        <div class="stepsbadge" id="stepsBadge">خطوات متبقية <span class="num" id="stepsNum">0</span></div>
+      </div>
+      <div class="meta">
+        <span class="chip">الجولة <b id="roundChip">1</b></span>
+        <span class="chip">الفوز عند <b id="targetChip">14</b> نقطة</span>
+        <span class="chip tide">المد القادم <b id="tideChip">لليمين</b> <span class="arr" id="tideArrow">→</span></span>
+      </div>
+    </section>
+
+    <section class="card logbox" aria-label="سجل اللعب">
+      <h2><span class="dot"></span>سجل الرحلة</h2>
+      <ul class="loglist" id="logList"></ul>
+    </section>
+  </div>
+
+  <footer class="credit">© 2026 <b>الباسل محمد سمير</b> — جميع حقوق الملكية محفوظة</footer>
+</div>
+
+<!-- setup -->
+<div class="overlay show" id="setupOverlay" role="dialog" aria-modal="true" aria-label="إعداد اللعبة">
+  <div class="sheet">
+    <h2>دوامة <span style="color:var(--gold)">الكنوز</span></h2>
+    <div class="namepill"><span>الباسل محمد سمير</span></div>
+    <p class="sub">ارم النرد وحرك قاربك بعدد الخطوات بالضبط، واختر طريقك بنفسك خطوة بخطوة.
+    اجمع اللؤلؤ والنجوم، اصطدم بخصومك لتسرق كنوزهم، وانتبه للمد الذي يدفع كل القوارب بعد كل جولة.
+    أول من يصل للنقاط المستهدفة يكسب الكنز كله.</p>
+
+    <div class="optlabel">طريقة اللعب</div>
+    <div class="seg" id="modeSeg">
+      <button type="button" data-v="solo" class="sel">ضد الكمبيوتر</button>
+      <button type="button" data-v="family">عائلي على نفس الجهاز</button>
+    </div>
+
+    <div class="optlabel" id="countLabel">عدد القوارب</div>
+    <div class="seg" id="countSeg">
+      <button type="button" data-v="2">قاربان</button>
+      <button type="button" data-v="3">3 قوارب</button>
+      <button type="button" data-v="4" class="sel">4 قوارب</button>
+    </div>
+
+    <div id="diffWrap">
+      <div class="optlabel">ذكاء الخصوم</div>
+      <div class="seg" id="diffSeg">
+        <button type="button" data-v="easy">هادئ</button>
+        <button type="button" data-v="medium" class="sel">متوسط</button>
+        <button type="button" data-v="hard">قراصنة محترفون</button>
+      </div>
+    </div>
+
+    <div class="optlabel">طول اللعبة</div>
+    <div class="seg" id="lenSeg">
+      <button type="button" data-v="10">سريعة: 10 نقاط</button>
+      <button type="button" data-v="14" class="sel">عادية: 14 نقطة</button>
+      <button type="button" data-v="20">طويلة: 20 نقطة</button>
+    </div>
+
+    <button class="bigbtn" id="startBtn" type="button">ابدأ الإبحار</button>
+    <button class="ghostbtn" id="setupRulesBtn" type="button">اقرأ القواعد أولا</button>
+    <div class="credit">© 2026 <b>الباسل محمد سمير</b> — جميع حقوق الملكية محفوظة</div>
+  </div>
+</div>
+
+<!-- rules -->
+<div class="overlay" id="rulesOverlay" role="dialog" aria-modal="true" aria-label="قواعد اللعبة">
+  <div class="sheet">
+    <h2>قواعد اللعبة</h2>
+    <p class="sub">سهلة في دقيقة، والدهاء كله في اختيار الطريق وتوقيت الاصطدام.</p>
+    <ul class="ruleslist" id="rulesList"></ul>
+    <button class="bigbtn" id="closeRulesBtn" type="button">فهمت، يلا بينا</button>
+  </div>
+</div>
+
+<!-- win -->
+<div class="overlay" id="winOverlay" role="dialog" aria-modal="true" aria-label="نهاية اللعبة">
+  <div class="sheet">
+    <svg class="trophy" viewBox="0 0 100 100" aria-hidden="true">
+      <path d="M28 14 h44 v22 a22 22 0 0 1 -44 0 Z" fill="#ffc94d"/>
+      <path d="M28 20 H14 a14 14 0 0 0 16 16" fill="none" stroke="#ff9f1c" stroke-width="6"/>
+      <path d="M72 20 h14 a14 14 0 0 1 -16 16" fill="none" stroke="#ff9f1c" stroke-width="6"/>
+      <rect x="45" y="56" width="10" height="14" fill="#ff9f1c"/>
+      <rect x="32" y="70" width="36" height="9" rx="3" fill="#c77400"/>
+      <path d="M50 24 l3.4 7 7.6 1 -5.5 5.3 1.3 7.6 L50 41.2 43.2 44.9 44.5 37.3 39 32 46.6 31 Z" fill="#fff3d6"/>
+    </svg>
+    <h2 id="winTitle">فاز بالكنز</h2>
+    <div class="namepill"><span>الباسل محمد سمير</span></div>
+    <p class="sub" id="winSub"></p>
+    <div class="finalscores" id="finalScores"></div>
+    <button class="bigbtn" id="againBtn" type="button">العب مرة أخرى</button>
+    <button class="ghostbtn" id="winSetupBtn" type="button">تغيير الإعدادات</button>
+    <div class="credit">© 2026 <b>الباسل محمد سمير</b> — جميع حقوق الملكية محفوظة</div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var SIZE = 8;
+function key(x,y){ return x+","+y; }
+function parseKey(k){ var p=k.split(","); return {x:+p[0], y:+p[1]}; }
+var BLOCKED = {};
+[[3,3],[4,3],[3,4],[4,4],[2,1],[6,2],[5,6],[1,5]].forEach(function(c){ BLOCKED[key(c[0],c[1])]=true; });
+var ISLAND = {}; [[3,3],[4,3],[3,4],[4,4]].forEach(function(c){ ISLAND[key(c[0],c[1])]=true; });
+var WHIRL = {}; WHIRL["1,1"]="6,6"; WHIRL["6,6"]="1,1"; WHIRL["6,1"]="1,6"; WHIRL["1,6"]="6,1";
+var WIND = {}; [[4,0],[7,4],[3,7],[0,3]].forEach(function(c){ WIND[key(c[0],c[1])]=true; });
+var ANCHOR = {}; [[5,0],[7,5],[2,7],[0,2]].forEach(function(c){ ANCHOR[key(c[0],c[1])]=true; });
+var STARTS = [{x:0,y:0},{x:7,y:0},{x:7,y:7},{x:0,y:7}];
+var COLORS = [
+  {name:"مرجان", main:"#ff5a5f", dark:"#c92a3a"},
+  {name:"شمس",   main:"#ffb703", dark:"#d98a00"},
+  {name:"زمرد",  main:"#06d6a0", dark:"#04936e"},
+  {name:"ليل",   main:"#9b5de5", dark:"#6d35b8"}
+];
+var BOT_NAMES = ["", "سندباد", "ياسمين", "نور"];
+var TIDES = [
+  {dx:1, dy:0, label:"لليمين", arrow:"→"},
+  {dx:0, dy:1, label:"لأسفل", arrow:"↓"},
+  {dx:-1,dy:0, label:"لليسار", arrow:"←"},
+  {dx:0, dy:-1,label:"لأعلى",  arrow:"↑"}
+];
+var DIRS = [{x:1,y:0},{x:-1,y:0},{x:0,y:1},{x:0,y:-1}];
+
+var ICONS = {
+  whirl: '<svg class="ic whirl" viewBox="0 0 100 100"><path d="M50 8 a42 42 0 1 1 -30 72" fill="none" stroke="#bdefff" stroke-width="9" stroke-linecap="round" opacity=".9"/><path d="M50 26 a24 24 0 1 1 -17 41" fill="none" stroke="#7fdcff" stroke-width="8" stroke-linecap="round"/><circle cx="50" cy="50" r="8" fill="#e8fbff"/></svg>',
+  wind: '<svg class="ic" viewBox="0 0 100 100"><path d="M12 36 h46 a13 13 0 1 0 -13 -13" fill="none" stroke="#d9f7ff" stroke-width="8" stroke-linecap="round"/><path d="M8 56 h58 a13 13 0 1 1 -13 13" fill="none" stroke="#8fe9ff" stroke-width="8" stroke-linecap="round"/><path d="M16 76 h30" fill="none" stroke="#d9f7ff" stroke-width="8" stroke-linecap="round"/></svg>',
+  anchor: '<svg class="ic" viewBox="0 0 100 100"><circle cx="50" cy="16" r="8" fill="none" stroke="#cfe9f5" stroke-width="7"/><path d="M50 24 V84 M28 40 H72" stroke="#cfe9f5" stroke-width="8" stroke-linecap="round"/><path d="M16 62 a36 36 0 0 0 68 0 M16 62 l-4 -14 M16 62 l14 -5 M84 62 l4 -14 M84 62 l-14 -5" fill="none" stroke="#cfe9f5" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  reef: '<svg class="ic" viewBox="0 0 100 100"><path d="M12 78 L30 44 L48 62 L62 34 L88 78 Z" fill="#5b7d8c"/><path d="M30 44 L40 58 L26 62 Z M62 34 L72 54 L56 56 Z" fill="#86a7b5"/><path d="M8 84 c10-6 18 3 28-2 s18 3 28-2 18 3 28-2" fill="none" stroke="#bdefff" stroke-width="6" stroke-linecap="round"/></svg>',
+  star: '<svg class="staric" viewBox="0 0 100 100"><path d="M50 6 L62 38 L96 39 L69 60 L79 93 L50 73 L21 93 L31 60 L4 39 L38 38 Z" fill="#ffc94d" stroke="#ff9f1c" stroke-width="4" stroke-linejoin="round"/></svg>',
+  shield: '<svg width="13" height="13" viewBox="0 0 100 100"><path d="M50 6 L86 18 V48 C86 72 70 88 50 96 C30 88 14 72 14 48 V18 Z" fill="#5fd4ff"/></svg>'
+};
+function boatSVG(color, cls){
+  return '<svg class="'+(cls||"")+'" viewBox="0 0 100 100" aria-hidden="true">'
+    + '<path d="M52 8 L52 58 L84 58 Z" fill="'+color.main+'"/>'
+    + '<path d="M47 20 L47 58 L20 58 Z" fill="#ffffff" opacity=".92"/>'
+    + '<rect x="49" y="6" width="4" height="56" rx="2" fill="#5b3a1a"/>'
+    + '<path d="M52 8 L68 13 L52 19 Z" fill="'+color.dark+'"/>'
+    + '<path d="M10 64 L90 64 L78 84 L24 84 Z" fill="#8a5a2b"/>'
+    + '<path d="M10 64 L90 64 L86 71 L15 71 Z" fill="'+color.dark+'"/>'
+    + '</svg>';
+}
+
+var state = {
+  players: [], pearls: {}, star: null, starPending: false, current: 0, round: 1, tideIdx: 0,
+  phase: "setup", stepsLeft: 0, visited: {}, windUsed: false, diceValue: 0,
+  target: 14, difficulty: "medium", mode: "solo", count: 4,
+  lock: false, gameId: 0, sound: true, started: false
+};
+var cfg = { mode:"solo", count:4, difficulty:"medium", target:14 };
+
+var $ = function(id){ return document.getElementById(id); };
+var tilesEl = $("tiles"), pawnLayer = $("pawnLayer"), floatLayer = $("floatLayer");
+var tileEls = {};
+
+/* ---------- audio ---------- */
+var AC = null;
+function tone(freq, dur, type, vol, slideTo, delay){
+  if(!state.sound) return;
+  try{
+    if(!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
+    if(AC.state === "suspended") AC.resume();
+    var t = AC.currentTime + (delay||0);
+    var o = AC.createOscillator(), g = AC.createGain();
+    o.type = type||"sine"; o.frequency.setValueAtTime(freq, t);
+    if(slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t+dur);
+    g.gain.setValueAtTime(vol||0.12, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t+dur);
+    o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t+dur+0.02);
+  }catch(e){}
+}
+var SFX = {
+  step: function(){ tone(340, .09, "sine", .06, 260); },
+  dice: function(){ tone(700,.05,"square",.04,500); tone(900,.05,"square",.04,600,.07); },
+  pearl: function(){ tone(880,.14,"sine",.12); tone(1318,.2,"sine",.12,null,.09); },
+  star: function(){ [784,988,1175,1568].forEach(function(f,i){ tone(f,.18,"triangle",.13,null,i*.08); }); },
+  wind: function(){ tone(300,.4,"sine",.1,900); },
+  shield: function(){ tone(523,.16,"triangle",.12); tone(784,.22,"triangle",.12,null,.1); },
+  whirl: function(){ tone(900,.5,"sine",.11,180); },
+  bump: function(){ tone(160,.28,"sawtooth",.13,70); tone(90,.3,"square",.08,55,.03); },
+  tide: function(){ tone(220,.8,"sine",.1,440); tone(165,.8,"triangle",.08,330,.1); },
+  win: function(){ [523,659,784,1047,1319].forEach(function(f,i){ tone(f,.3,"triangle",.14,null,i*.13); }); }
+};
+
+/* ---------- helpers ---------- */
+function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+function inBounds(x,y){ return x>=0 && x<SIZE && y>=0 && y<SIZE; }
+function isSpecial(k){ return WHIRL[k] || WIND[k] || ANCHOR[k]; }
+function rand(n){ return Math.floor(Math.random()*n); }
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+function log(html){
+  var li = document.createElement("li");
+  li.innerHTML = html;
+  var list = $("logList");
+  list.insertBefore(li, list.firstChild);
+  while(list.children.length > 30) list.removeChild(list.lastChild);
+}
+var bannerTimer = null;
+function banner(text, ms){
+  var b = $("banner");
+  b.textContent = text;
+  b.classList.add("show");
+  clearTimeout(bannerTimer);
+  bannerTimer = setTimeout(function(){ b.classList.remove("show"); }, ms||1900);
+}
+function floatText(x, y, text, color){
+  var d = document.createElement("div");
+  d.className = "floattext";
+  d.textContent = text;
+  if(color) d.style.color = color;
+  d.style.left = ((x+0.5)/SIZE*100)+"%";
+  d.style.top = ((y+0.5)/SIZE*100)+"%";
+  floatLayer.appendChild(d);
+  setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); }, 1200);
+}
+
+/* ---------- board build ---------- */
+function buildBoard(){
+  tilesEl.innerHTML = ""; tileEls = {};
+  for(var y=0;y<SIZE;y++) for(var x=0;x<SIZE;x++){
+    (function(x,y){
+      var k = key(x,y);
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "tile" + ((x+y)%2 ? " alt" : "");
+      b.dataset.k = k;
+      b.setAttribute("aria-label", "بلاطة " + (x+1) + " " + (y+1));
+      if(ISLAND[k]) b.classList.add("island");
+      else if(BLOCKED[k]) b.classList.add("blocked-reef");
+      b.addEventListener("click", function(){ onTileClick(x,y); });
+      tilesEl.appendChild(b);
+      tileEls[k] = b;
+    })(x,y);
+  }
+  $("legend").innerHTML =
+    '<span><span class="lpearl"></span> لؤلؤة: نقطتان</span>'
+    + '<span><span class="lic">'+ICONS.star.replace("staric","")+'</span> نجمة: 4 نقاط</span>'
+    + '<span><span class="lic">'+ICONS.wind+'</span> رياح: خطوتان إضافيتان</span>'
+    + '<span><span class="lic">'+ICONS.anchor+'</span> مرساة: درع حماية</span>'
+    + '<span><span class="lic">'+ICONS.whirl+'</span> دوامة: تنقلك للمقابلة</span>'
+    + '<span><span class="lic">'+ICONS.reef+'</span> صخور: طريق مسدود</span>';
+  buildDice(6);
+  buildRules();
+}
+var PIPS = {1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+function buildDice(v){
+  var d = $("dice"); d.innerHTML = "";
+  for(var i=0;i<9;i++){
+    var p = document.createElement("span");
+    p.className = "pip" + (PIPS[v].indexOf(i)>=0 ? " on" : "");
+    d.appendChild(p);
+  }
+}
+function buildRules(){
+  var items = [
+    [ICONS.wind, "<b>الهدف:</b> أول قارب يصل للنقاط المستهدفة يفوز بالكنز كله."],
+    ['<svg class="ic" viewBox="0 0 100 100"><rect x="14" y="14" width="72" height="72" rx="16" fill="#fff"/><circle cx="34" cy="34" r="8" fill="#0a3550"/><circle cx="66" cy="34" r="8" fill="#0a3550"/><circle cx="50" cy="50" r="8" fill="#0a3550"/><circle cx="34" cy="66" r="8" fill="#0a3550"/><circle cx="66" cy="66" r="8" fill="#0a3550"/></svg>',
+     "<b>الحركة:</b> ارم النرد وحرك قاربك بعدد الخطوات <b>بالضبط</b>، واختر الاتجاه بنفسك في كل خطوة بالضغط على البلاطات المضيئة. لا يمكنك المرور على نفس البلاطة مرتين في الدور الواحد، فخطط لطريقك قبل أول خطوة."],
+    ['<span class="lpearl" style="width:20px;height:20px"></span>',
+     "<b>الكنوز:</b> اللؤلؤة بنقطتين والنجمة الذهبية بأربع نقاط، وتجمعها بمجرد المرور عليها حتى لو أكملت حركتك بعدها. كل لؤلؤة تجمع تظهر غيرها في مكان جديد، أما النجمة فهي جائزة واحدة في كل جولة وتظهر من جديد بعد المد."],
+    [ICONS.wind, "<b>بلاطة الرياح:</b> تمنحك خطوتين إضافيتين فورا، مرة واحدة في الدور."],
+    [ICONS.anchor, "<b>المرساة:</b> تمنحك درعا يحميك من اصطدام واحد. وإن كان معك درع أصلا تأخذ نقطة."],
+    [ICONS.whirl, "<b>الدوامة:</b> تبتلعك وتنقلك فورا إلى الدوامة المقابلة في الطرف الآخر، وتكمل خطواتك من هناك."],
+    ['<svg class="ic" viewBox="0 0 100 100"><path d="M50 8 L50 56 L82 56 Z" fill="#ff5a5f"/><path d="M10 62 L90 62 L78 82 L24 82 Z" fill="#8a5a2b"/></svg>',
+     "<b>الاصطدام:</b> إذا انتهت حركتك على بلاطة فيها قارب خصم، ترسله إلى نقطة بدايته وتسرق منه نقطتين. الدرع يحمي صاحبه مرة واحدة. المرور بجانب الخصم أو فوقه لا يكفي، لازم تقف عليه بالضبط."],
+    ['<svg class="ic" viewBox="0 0 100 100"><path d="M14 50 a36 36 0 0 1 62 -24 M76 12 v16 H60" fill="none" stroke="#5fd4ff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+     "<b>رمية الستة:</b> تمنحك رمية إضافية فورا بعد انتهاء حركتك."],
+    ['<svg class="ic" viewBox="0 0 100 100"><path d="M8 34 c12-9 22 5 34-3 s22 5 34-3 14 3 16 1 M8 62 c12-9 22 5 34-3 s22 5 34-3 14 3 16 1" fill="none" stroke="#5fd4ff" stroke-width="8" stroke-linecap="round"/></svg>',
+     "<b>المد والجزر:</b> بعد انتهاء كل جولة يدفع المد <b>كل القوارب</b> بلاطة واحدة في اتجاه معلن مسبقا أسفل الشاشة. قف في مكان يجعل المد يخدمك: يدفعك فوق لؤلؤة، أو بعيدا عن خصم يتربص بك."],
+    ['<svg class="ic" viewBox="0 0 100 100"><path d="M50 88 C20 62 12 44 12 30 A20 20 0 0 1 50 20 A20 20 0 0 1 88 30 C88 44 80 62 50 88 Z" fill="#ff6b7a"/></svg>',
+     "<b>رياح مواتية:</b> صاحب أقل نقاط يحصل على خطوة إضافية مع كل رمية من الجولة الثانية، حتى لا يخرج أحد من السباق بدري."]
+  ];
+  $("rulesList").innerHTML = items.map(function(it){
+    return '<li><span class="ric">'+it[0]+'</span><span>'+it[1]+'</span></li>';
+  }).join("");
+}
+
+/* ---------- render ---------- */
+function validMoves(p){
+  var out = [];
+  DIRS.forEach(function(d){
+    var nx = p.x+d.x, ny = p.y+d.y, k = key(nx,ny);
+    if(inBounds(nx,ny) && !BLOCKED[k] && !state.visited[k]) out.push({x:nx,y:ny});
+  });
+  return out;
+}
+function render(){
+  var cur = state.players[state.current];
+  var moves = {};
+  if(state.phase === "moving" && cur && !cur.isBot && !state.lock){
+    validMoves(cur).forEach(function(m){ moves[key(m.x,m.y)] = true; });
+  }
+  for(var y=0;y<SIZE;y++) for(var x=0;x<SIZE;x++){
+    var k = key(x,y), el = tileEls[k], html = "";
+    if(state.pearls[k]) html = '<span class="pearl"></span>';
+    else if(state.star === k) html = ICONS.star;
+    else if(WHIRL[k]) html = ICONS.whirl;
+    else if(WIND[k]) html = ICONS.wind;
+    else if(ANCHOR[k]) html = ICONS.anchor;
+    else if(BLOCKED[k] && !ISLAND[k]) html = ICONS.reef;
+    if(el._html !== html){ el.innerHTML = html; el._html = html; }
+    el.classList.toggle("movable", !!moves[k]);
+    el.classList.toggle("visited", state.phase==="moving" && !!state.visited[k] && !(cur && cur.x===x && cur.y===y));
+    var startIdx = -1;
+    state.players.forEach(function(p,i){ if(p.start.x===x && p.start.y===y) startIdx = i; });
+    el.classList.toggle("starttile", startIdx>=0);
+    if(startIdx>=0) el.style.setProperty("--sc", COLORS[state.players[startIdx].colorIdx].main);
+  }
+  /* pawns */
+  var groups = {};
+  state.players.forEach(function(p){ var k=key(p.x,p.y); (groups[k]=groups[k]||[]).push(p); });
+  var offsets = [[0,0],[-15,-11],[15,-11],[-15,13],[15,13]];
+  state.players.forEach(function(p){
+    if(!p.el) return;
+    var g = groups[key(p.x,p.y)], idx = g.indexOf(p);
+    var off = g.length>1 ? offsets[idx+1] : offsets[0];
+    p.el.style.left = ((p.x+0.5)/SIZE*100)+"%";
+    p.el.style.top = ((p.y+0.5)/SIZE*100)+"%";
+    p.el.style.marginLeft = off[0]+"px";
+    p.el.style.marginTop = off[1]+"px";
+    p.el.classList.toggle("active", state.players[state.current]===p && state.phase!=="over" && state.phase!=="setup");
+    p.el.classList.toggle("shielded", !!p.shield);
+    p.el.style.zIndex = state.players[state.current]===p ? 8 : 6;
+  });
+  /* scores */
+  $("scoreGrid").innerHTML = state.players.map(function(p,i){
+    var c = COLORS[p.colorIdx];
+    var pct = Math.min(100, p.score/state.target*100);
+    return '<div class="pcard'+(i===state.current && state.phase!=="over" ? " active":"")+(p.shield?" has-shield":"")+'" style="--pc:'+c.main+'">'
+      + '<span class="shieldtag">'+ICONS.shield+' درع</span>'
+      + '<div class="prow"><span class="boatmini">'+boatSVG(c)+'</span>'
+      + '<span class="pname">'+esc(p.name)+'</span>'
+      + '<span class="pscore">'+p.score+'</span></div>'
+      + '<div class="bar"><i style="width:'+pct+'%"></i></div>'
+      + '<div class="turntag">دوره الآن</div></div>';
+  }).join("");
+  /* controls */
+  if(cur){
+    $("turnLine").innerHTML = '<span class="boatmini">'+boatSVG(COLORS[cur.colorIdx])+'</span><span>'
+      + (state.phase==="over" ? "انتهت الرحلة" : "دور " + esc(cur.name)) + '</span>';
+  }
+  var humanTurn = cur && !cur.isBot;
+  $("rollBtn").disabled = !(state.phase==="awaitRoll" && humanTurn && !state.lock);
+  $("rollBtn").style.display = (state.phase==="moving") ? "none" : "";
+  $("stepsBadge").classList.toggle("show", state.phase==="moving");
+  $("stepsNum").textContent = state.stepsLeft;
+  $("roundChip").textContent = state.round;
+  $("targetChip").textContent = state.target;
+  var tide = TIDES[state.tideIdx];
+  $("tideChip").textContent = tide.label;
+  $("tideArrow").textContent = tide.arrow;
+}
+function setHint(html){ $("hint").innerHTML = html; }
+
+/* ---------- spawning ---------- */
+function freeTile(minDist){
+  var occupied = {};
+  state.players.forEach(function(p){ occupied[key(p.x,p.y)] = true; });
+  var cands = [];
+  for(var y=0;y<SIZE;y++) for(var x=0;x<SIZE;x++){
+    var k = key(x,y);
+    if(BLOCKED[k] || isSpecial(k) || occupied[k] || state.pearls[k] || state.star===k) continue;
+    var isStart = STARTS.some(function(s){ return s.x===x && s.y===y; });
+    if(isStart) continue;
+    var ok = true;
+    state.players.forEach(function(p){
+      if(Math.abs(p.x-x)+Math.abs(p.y-y) < minDist) ok = false;
+    });
+    if(ok) cands.push(k);
+  }
+  if(!cands.length) return minDist>0 ? freeTile(minDist-1) : null;
+  return cands[rand(cands.length)];
+}
+function spawnPearl(){ var k = freeTile(2); if(k) state.pearls[k] = true; }
+function spawnStar(){ state.star = freeTile(3); }
+
+/* ---------- game setup ---------- */
+function startGame(){
+  state.gameId++;
+  state.mode = cfg.mode; state.count = cfg.count;
+  state.difficulty = cfg.difficulty; state.target = cfg.target;
+  state.players = [];
+  pawnLayer.innerHTML = ""; floatLayer.innerHTML = "";
+  for(var i=0;i<cfg.count;i++){
+    var isBot = cfg.mode==="solo" && i>0;
+    var name;
+    if(cfg.mode==="solo") name = i===0 ? "أنت" : BOT_NAMES[i];
+    else name = "لاعب " + (i+1);
+    var p = {
+      id:i, name:name, colorIdx:i, isBot:isBot,
+      x:STARTS[i].x, y:STARTS[i].y, start:{x:STARTS[i].x, y:STARTS[i].y},
+      score:0, shield:false, el:null
+    };
+    var el = document.createElement("div");
+    el.className = "pawn";
+    el.style.setProperty("--pc", COLORS[i].main);
+    el.innerHTML = '<span class="ring"></span><span class="shieldring"></span><div class="inner">'+boatSVG(COLORS[i])+'</div>';
+    pawnLayer.appendChild(el);
+    p.el = el;
+    state.players.push(p);
+  }
+  state.pearls = {}; state.star = null; state.starPending = false;
+  for(var j=0;j<6;j++) spawnPearl();
+  spawnStar();
+  state.current = 0; state.round = 1; state.tideIdx = 0;
+  state.phase = "awaitRoll"; state.stepsLeft = 0; state.visited = {};
+  state.lock = false; state.started = true;
+  $("logList").innerHTML = "";
+  $("setupOverlay").classList.remove("show");
+  $("winOverlay").classList.remove("show");
+  buildDice(6);
+  log("بدأت الرحلة. أول من يصل إلى <b>"+state.target+" نقطة</b> يفوز بالكنز.");
+  log("المد الأول سيدفع الجميع <b>لليمين</b> بعد انتهاء الجولة الأولى.");
+  setHint(cfg.mode==="solo"
+    ? "دورك يا قبطان. اضغط <b>ارم النرد</b> ثم اختر طريق قاربك خطوة بخطوة نحو أقرب لؤلؤة."
+    : "دور <b>لاعب 1</b>. ارم النرد وحرك قاربك، ثم سلم الجهاز للي بعدك.");
+  render();
+  banner("ابدأ الإبحار", 1500);
+}
+
+/* ---------- movement effects ---------- */
+function collectAt(p, viaTide){
+  var k = key(p.x,p.y), gained = 0;
+  if(state.pearls[k]){
+    delete state.pearls[k];
+    p.score += 2; gained += 2;
+    floatText(p.x, p.y, "+2 لؤلؤة", "#ffd7ec");
+    SFX.pearl();
+    log("<b>"+esc(p.name)+"</b> جمع لؤلؤة بنقطتين"+(viaTide?" دفعها إليه المد":"")+".");
+    spawnPearl();
+  }
+  if(state.star === k){
+    state.star = null;
+    state.starPending = true;
+    p.score += 4; gained += 4;
+    floatText(p.x, p.y, "+4 نجمة", "#ffc94d");
+    SFX.star();
+    log("<b>"+esc(p.name)+"</b> خطف نجمة هذه الجولة بأربع نقاط، وستظهر نجمة جديدة في الجولة القادمة.");
+  }
+  return gained;
+}
+async function applyStep(p, nx, ny, gid){
+  p.x = nx; p.y = ny;
+  state.stepsLeft--;
+  state.visited[key(nx,ny)] = true;
+  SFX.step();
+  render();
+  await sleep(300);
+  if(gid !== state.gameId) return;
+  collectAt(p, false);
+  var k = key(p.x,p.y);
+  if(WIND[k] && !state.windUsed){
+    state.windUsed = true;
+    state.stepsLeft += 2;
+    floatText(p.x, p.y, "رياح +2 خطوة", "#8fe9ff");
+    SFX.wind();
+    log("<b>"+esc(p.name)+"</b> ركب الرياح وكسب خطوتين إضافيتين.");
+    render();
+    await sleep(320);
+  } else if(ANCHOR[k]){
+    if(!p.shield){
+      p.shield = true;
+      floatText(p.x, p.y, "درع حماية", "#8fe9ff");
+      SFX.shield();
+      log("<b>"+esc(p.name)+"</b> حصل على درع يحميه من اصطدام واحد.");
+    } else {
+      p.score += 1;
+      floatText(p.x, p.y, "+1", "#8fe9ff");
+      SFX.shield();
+      log("<b>"+esc(p.name)+"</b> معه درع أصلا فأخذ نقطة من المرساة.");
+    }
+    render();
+    await sleep(300);
+  } else if(WHIRL[k]){
+    var dest = parseKey(WHIRL[k]);
+    SFX.whirl();
+    p.el.classList.add("teleporting");
+    await sleep(230);
+    if(gid !== state.gameId) return;
+    p.x = dest.x; p.y = dest.y;
+    state.visited[key(dest.x,dest.y)] = true;
+    render();
+    log("<b>"+esc(p.name)+"</b> ابتلعته الدوامة وقذفته للطرف الآخر.");
+    banner("الدوامة قذفت " + p.name + " للطرف الآخر", 1500);
+    await sleep(260);
+    p.el.classList.remove("teleporting");
+  }
+  render();
+}
+async function finishMove(p, gid){
+  /* bump check */
+  var victims = state.players.filter(function(o){ return o!==p && o.x===p.x && o.y===p.y; });
+  for(var i=0;i<victims.length;i++){
+    var v = victims[i];
+    if(v.shield){
+      v.shield = false;
+      floatText(v.x, v.y, "الدرع حماه", "#8fe9ff");
+      SFX.shield();
+      log("<b>"+esc(p.name)+"</b> اصطدم بـ<b>"+esc(v.name)+"</b> لكن الدرع حماه.");
+      banner("درع " + v.name + " صد الاصطدام", 1700);
+    } else {
+      var steal = Math.min(2, v.score);
+      v.score -= steal;
+      p.score += steal > 0 ? steal : 1;
+      SFX.bump();
+      floatText(p.x, p.y, steal>0 ? "سرق "+steal : "+1", "#ff9aa6");
+      log("<b>"+esc(p.name)+"</b> اصطدم بـ<b>"+esc(v.name)+"</b> وأعاده لنقطة بدايته"
+        + (steal>0 ? " وسرق منه "+steal+" نقطة." : " وكسب نقطة."));
+      banner(p.name + " أطاح بـ" + v.name, 1900);
+      v.x = v.start.x; v.y = v.start.y;
+    }
+    render();
+    await sleep(650);
+    if(gid !== state.gameId) return;
+  }
+  if(checkWin()) return;
+  if(state.diceValue === 6){
+    log("<b>"+esc(p.name)+"</b> رمى ستة، له رمية إضافية.");
+    banner(p.name + " رمى 6 وله رمية إضافية", 1700);
+    state.phase = "awaitRoll";
+    state.visited = {}; state.stepsLeft = 0;
+    if(p.isBot){ render(); await sleep(750); if(gid===state.gameId) botRoll(gid); }
+    else { setHint("رميت <b>6</b>، لك رمية إضافية. اضغط <b>ارم النرد</b> مرة أخرى."); render(); }
+    return;
+  }
+  await advanceTurn(gid);
+}
+async function advanceTurn(gid){
+  state.visited = {}; state.stepsLeft = 0;
+  var next = state.current + 1;
+  if(next >= state.players.length){
+    await doTide(gid);
+    if(gid !== state.gameId) return;
+    if(checkWin()) return;
+    state.round++;
+    if(state.starPending){
+      state.starPending = false;
+      spawnStar();
+      log("ظهرت نجمة ذهبية جديدة في البحر، من يخطفها هذه الجولة؟");
+    }
+    next = 0;
+    log("بدأت الجولة <b>"+state.round+"</b>. المد القادم سيدفع الجميع <b>"+TIDES[state.tideIdx].label+"</b>.");
+  }
+  state.current = next;
+  state.phase = "awaitRoll";
+  var p = state.players[next];
+  render();
+  if(p.isBot){
+    setHint("دور <b>"+esc(p.name)+"</b>، يفكر في طريقه نحو الكنز.");
+    await sleep(800);
+    if(gid === state.gameId) botRoll(gid);
+  } else {
+    setHint(state.mode==="family"
+      ? "دور <b>"+esc(p.name)+"</b>. ارم النرد وحرك قاربك."
+      : "دورك. انتبه: المد القادم سيدفع الجميع <b>"+TIDES[state.tideIdx].label+"</b> بعد هذه الجولة.");
+  }
+}
+async function doTide(gid){
+  var tide = TIDES[state.tideIdx];
+  state.phase = "tide";
+  render();
+  banner("المد يدفع كل القوارب " + tide.label + " " + tide.arrow, 2100);
+  log("جاء المد ودفع كل القوارب <b>"+tide.label+"</b>.");
+  SFX.tide();
+  var wash = $("tideWash");
+  wash.className = "tidewash" + (tide.dy!==0 ? " vert" : "");
+  void wash.offsetWidth;
+  wash.classList.add("go");
+  if(tide.dx<0 || tide.dy<0) wash.style.animationDirection = "reverse";
+  else wash.style.animationDirection = "";
+  await sleep(520);
+  if(gid !== state.gameId) return;
+  state.players.forEach(function(p){
+    var nx = p.x + tide.dx, ny = p.y + tide.dy;
+    if(inBounds(nx,ny) && !BLOCKED[key(nx,ny)]){ p.x = nx; p.y = ny; }
+  });
+  render();
+  await sleep(620);
+  if(gid !== state.gameId) return;
+  for(var i=0;i<state.players.length;i++){
+    var p = state.players[i];
+    collectAt(p, true);
+    var k = key(p.x,p.y);
+    if(ANCHOR[k] && !p.shield){
+      p.shield = true;
+      floatText(p.x, p.y, "درع حماية", "#8fe9ff");
+      log("المد دفع <b>"+esc(p.name)+"</b> إلى مرساة فحصل على درع.");
+    } else if(WHIRL[k]){
+      var dest = parseKey(WHIRL[k]);
+      SFX.whirl();
+      p.el.classList.add("teleporting");
+      await sleep(230);
+      if(gid !== state.gameId) return;
+      p.x = dest.x; p.y = dest.y;
+      log("المد دفع <b>"+esc(p.name)+"</b> داخل دوامة فقذفته للطرف الآخر.");
+      render();
+      await sleep(260);
+      p.el.classList.remove("teleporting");
+    }
+  }
+  state.tideIdx = (state.tideIdx + 1) % 4;
+  render();
+  await sleep(420);
+}
+function checkWin(){
+  var best = null;
+  state.players.forEach(function(p){
+    if(p.score >= state.target && (!best || p.score > best.score)) best = p;
+  });
+  if(!best) return false;
+  state.phase = "over";
+  render();
+  SFX.win();
+  var humanWon = state.mode==="solo" && best.id===0;
+  $("winTitle").textContent = state.mode==="solo"
+    ? (humanWon ? "أنت ملك الكنوز" : best.name + " خطف الكنز")
+    : best.name + " فاز بالكنز";
+  $("winSub").textContent = "وصل " + best.name + " إلى " + best.score + " نقطة في الجولة " + state.round + ".";
+  var sorted = state.players.slice().sort(function(a,b){ return b.score-a.score; });
+  $("finalScores").innerHTML = sorted.map(function(p){
+    return '<div class="frow"><span class="boatmini">'+boatSVG(COLORS[p.colorIdx])+'</span><span>'
+      + esc(p.name) + '</span><span class="fscore">' + p.score + ' نقطة</span></div>';
+  }).join("");
+  log("<b>"+esc(best.name)+"</b> وصل إلى "+best.score+" نقطة وفاز بالكنز كله.");
+  setTimeout(function(){ $("winOverlay").classList.add("show"); confetti(); }, 700);
+  return true;
+}
+function confetti(){
+  var colors = ["#ffc94d","#ff5a5f","#06d6a0","#5fd4ff","#9b5de5","#ffffff"];
+  for(var i=0;i<90;i++){
+    var d = document.createElement("div");
+    d.className = "confetti";
+    d.style.left = Math.random()*100 + "vw";
+    d.style.background = colors[rand(colors.length)];
+    d.style.animationDuration = (2.2 + Math.random()*2.2) + "s";
+    d.style.animationDelay = (Math.random()*0.9) + "s";
+    d.style.transform = "rotate(" + rand(360) + "deg)";
+    document.body.appendChild(d);
+    (function(el){ setTimeout(function(){ el.remove(); }, 5600); })(d);
+  }
+}
+
+/* ---------- rolling ---------- */
+function comebackBonus(p){
+  if(state.round < 2) return 0;
+  var scores = state.players.map(function(o){ return o.score; });
+  var min = Math.min.apply(null, scores), max = Math.max.apply(null, scores);
+  return (p.score === min && p.score < max) ? 1 : 0;
+}
+async function rollFor(p, gid){
+  state.lock = true; render();
+  var dice = $("dice");
+  dice.classList.add("rolling");
+  SFX.dice();
+  var spins = 0;
+  var iv = setInterval(function(){ buildDice(1+rand(6)); spins++; }, 75);
+  await sleep(580);
+  clearInterval(iv);
+  dice.classList.remove("rolling");
+  if(gid !== state.gameId){ state.lock = false; return null; }
+  var value = 1 + rand(6);
+  buildDice(value);
+  state.diceValue = value;
+  var bonus = comebackBonus(p);
+  state.stepsLeft = value + bonus;
+  state.windUsed = false;
+  state.visited = {}; state.visited[key(p.x,p.y)] = true;
+  state.phase = "moving";
+  state.lock = false;
+  log("<b>"+esc(p.name)+"</b> رمى <b>"+value+"</b>"
+    + (bonus ? " ومعه خطوة رياح مواتية، المجموع "+state.stepsLeft+" خطوات." : "."));
+  if(!p.isBot){
+    setHint("رميت <b>"+value+"</b>" + (bonus ? " + خطوة رياح مواتية" : "")
+      + ". حرك قاربك <b>"+state.stepsLeft+" خطوات بالضبط</b> بالضغط على البلاطات المضيئة، واختر طريقا يمر على الكنوز.");
+  } else {
+    setHint("<b>"+esc(p.name)+"</b> رمى <b>"+value+"</b>" + (bonus?" + خطوة رياح مواتية":"") + " ويبحر الآن.");
+  }
+  render();
+  if(validMoves(p).length === 0){
+    setHint("<b>"+esc(p.name)+"</b> محاصر بين الصخور ولا يستطيع الحركة هذا الدور.");
+    log("<b>"+esc(p.name)+"</b> محاصر ولا يستطيع الحركة.");
+    await sleep(900);
+    if(gid === state.gameId) finishMove(p, gid);
+    return null;
+  }
+  return state.stepsLeft;
+}
+async function onRollClick(){
+  var p = state.players[state.current];
+  if(state.phase!=="awaitRoll" || !p || p.isBot || state.lock) return;
+  await rollFor(p, state.gameId);
+}
+async function onTileClick(x, y){
+  var p = state.players[state.current];
+  if(state.phase!=="moving" || !p || p.isBot || state.lock) return;
+  var ok = validMoves(p).some(function(m){ return m.x===x && m.y===y; });
+  if(!ok) return;
+  var gid = state.gameId;
+  state.lock = true; render();
+  await applyStep(p, x, y, gid);
+  if(gid !== state.gameId) return;
+  state.lock = false;
+  if(state.stepsLeft <= 0){
+    state.phase = "resolving"; render();
+    await finishMove(p, gid);
+  } else if(validMoves(p).length === 0){
+    setHint("طريقك مسدود وبقيت عندك خطوات، ينتهي دورك هنا. انتبه لمكان وقوفك في المرة القادمة.");
+    log("<b>"+esc(p.name)+"</b> سد الطريق على نفسه وانتهت حركته بدري.");
+    state.phase = "resolving"; render();
+    await sleep(700);
+    if(gid === state.gameId) finishMove(p, gid);
+  } else {
+    setHint("بقيت <b>"+state.stepsLeft+"</b> " + (state.stepsLeft===1 ? "خطوة واحدة" : "خطوات")
+      + ". أكمل طريقك، وتذكر أن وقوفك الأخير هو ما يصطدم بالخصوم.");
+    render();
+  }
+}
+document.addEventListener("keydown", function(e){
+  var p = state.players[state.current];
+  if(state.phase!=="moving" || !p || p.isBot) return;
+  var map = {ArrowRight:[1,0], ArrowLeft:[-1,0], ArrowDown:[0,1], ArrowUp:[0,-1]};
+  var d = map[e.key];
+  if(!d) return;
+  e.preventDefault();
+  onTileClick(p.x+d[0], p.y+d[1]);
+});
+
+/* ---------- bot AI ---------- */
+function bfsField(sources){
+  var dist = {}, q = [];
+  sources.forEach(function(s){ dist[key(s.x,s.y)] = 0; q.push(s); });
+  while(q.length){
+    var c = q.shift(), cd = dist[key(c.x,c.y)];
+    DIRS.forEach(function(d){
+      var nx=c.x+d.x, ny=c.y+d.y, k=key(nx,ny);
+      if(inBounds(nx,ny) && !BLOCKED[k] && dist[k]===undefined){
+        dist[k] = cd+1; q.push({x:nx,y:ny});
+      }
+    });
+  }
+  return dist;
+}
+function chooseBotPath(p, steps){
+  var diff = state.difficulty;
+  var noiseAmp = diff==="easy" ? 22 : diff==="medium" ? 7 : 0;
+  var dangerW = diff==="easy" ? 0 : diff==="medium" ? 0.45 : 0.9;
+  var bumpW = diff==="hard" ? 1.25 : 1;
+  /* distance to nearest collectible */
+  var sources = Object.keys(state.pearls).map(parseKey);
+  if(state.star) sources.push(parseKey(state.star));
+  var lootDist = bfsField(sources);
+  var oppFields = state.players.filter(function(o){ return o!==p; })
+    .map(function(o){ return bfsField([{x:o.x,y:o.y}]); });
+  var tide = TIDES[state.tideIdx];
+  var best = null, bestScore = -Infinity, nodes = 0;
+
+  function evaluate(s){
+    var score = s.points * 12;
+    if(s.shieldGain) score += 5;
+    /* bump value at final tile */
+    state.players.forEach(function(o){
+      if(o!==p && o.x===s.x && o.y===s.y){
+        score += o.shield ? 2 : (11 + Math.min(2,o.score)*6) * bumpW;
+      }
+    });
+    /* where the tide will leave us */
+    var tx = s.x + tide.dx, ty = s.y + tide.dy, tideLoot = 0;
+    if(inBounds(tx,ty) && !BLOCKED[key(tx,ty)]){
+      var tk = key(tx,ty);
+      if(state.pearls[tk] && !s.collected[tk]) tideLoot = 9;
+      if(state.star === tk && !s.starTaken) tideLoot = 16;
+      if(WHIRL[tk]){ var d = parseKey(WHIRL[tk]); tx = d.x; ty = d.y; }
+    } else { tx = s.x; ty = s.y; }
+    score += tideLoot;
+    var ld = lootDist[key(tx,ty)];
+    if(ld !== undefined) score -= ld * 1.7;
+    /* danger: opponent can reach our final tile next */
+    if(!p.shield && !s.shieldGain && dangerW > 0){
+      oppFields.forEach(function(f){
+        var d = f[key(s.x,s.y)];
+        if(d !== undefined && d >= 1 && d <= 6) score -= (7-d) * dangerW;
+      });
+    }
+    /* slight pull to the center for control */
+    score -= (Math.abs(s.x-3.5) + Math.abs(s.y-3.5)) * 0.35;
+    score += (Math.random()*2-1) * noiseAmp;
+    return score;
+  }
+  function dfs(s){
+    if(++nodes > 90000) return;
+    if(s.stepsLeft <= 0){
+      var sc = evaluate(s);
+      if(sc > bestScore){ bestScore = sc; best = s.path.slice(); }
+      return;
+    }
+    var moved = false;
+    for(var i=0;i<DIRS.length;i++){
+      var nx = s.x+DIRS[i].x, ny = s.y+DIRS[i].y, k = key(nx,ny);
+      if(!inBounds(nx,ny) || BLOCKED[k] || s.visited[k]) continue;
+      moved = true;
+      var ns = {
+        x:nx, y:ny, stepsLeft:s.stepsLeft-1,
+        visited:Object.assign({}, s.visited),
+        collected:Object.assign({}, s.collected),
+        starTaken:s.starTaken, windUsed:s.windUsed,
+        shieldGain:s.shieldGain, points:s.points,
+        path:s.path.concat([{x:nx,y:ny}])
+      };
+      ns.visited[k] = true;
+      if(state.pearls[k] && !ns.collected[k]){ ns.collected[k] = true; ns.points += 2; }
+      if(state.star === k && !ns.starTaken){ ns.starTaken = true; ns.points += 4; }
+      if(WIND[k] && !ns.windUsed){ ns.windUsed = true; ns.stepsLeft += 2; }
+      else if(ANCHOR[k] && !p.shield && !ns.shieldGain){ ns.shieldGain = true; }
+      else if(ANCHOR[k] && (p.shield || ns.shieldGain)){ ns.points += 1; }
+      if(WHIRL[k]){
+        var dest = parseKey(WHIRL[k]);
+        ns.x = dest.x; ns.y = dest.y;
+        ns.visited[key(dest.x,dest.y)] = true;
+      }
+      dfs(ns);
+    }
+    if(!moved){
+      var sc2 = evaluate(s);
+      if(sc2 > bestScore){ bestScore = sc2; best = s.path.slice(); }
+    }
+  }
+  var visited0 = {}; visited0[key(p.x,p.y)] = true;
+  dfs({ x:p.x, y:p.y, stepsLeft:steps, visited:visited0, collected:{},
+        starTaken:false, windUsed:false, shieldGain:false, points:0, path:[] });
+  return best || [];
+}
+async function botRoll(gid){
+  var p = state.players[state.current];
+  if(!p || !p.isBot || state.phase!=="awaitRoll") return;
+  var steps = await rollFor(p, gid);
+  if(gid !== state.gameId || steps === null) return;
+  await sleep(420);
+  if(gid !== state.gameId) return;
+  var path = chooseBotPath(p, steps);
+  state.lock = true; render();
+  for(var i=0;i<path.length;i++){
+    if(state.stepsLeft <= 0) break;
+    await applyStep(p, path[i].x, path[i].y, gid);
+    if(gid !== state.gameId) return;
+  }
+  state.lock = false;
+  state.phase = "resolving"; render();
+  await sleep(280);
+  if(gid === state.gameId) finishMove(p, gid);
+}
+
+/* ---------- setup UI ---------- */
+function segWire(id, attr, onPick){
+  var seg = $(id);
+  seg.addEventListener("click", function(e){
+    var btn = e.target.closest("button");
+    if(!btn) return;
+    seg.querySelectorAll("button").forEach(function(b){ b.classList.toggle("sel", b===btn); });
+    onPick(btn.dataset.v);
+    tone(660,.07,"sine",.05);
+  });
+}
+segWire("modeSeg","mode",function(v){
+  cfg.mode = v;
+  $("diffWrap").style.display = v==="solo" ? "" : "none";
+  $("countLabel").textContent = v==="solo" ? "عدد القوارب (أنت والخصوم)" : "عدد اللاعبين";
+});
+segWire("countSeg","count",function(v){ cfg.count = +v; });
+segWire("diffSeg","difficulty",function(v){ cfg.difficulty = v; });
+segWire("lenSeg","target",function(v){ cfg.target = +v; });
+
+$("startBtn").addEventListener("click", function(){ tone(784,.15,"triangle",.1); startGame(); });
+$("againBtn").addEventListener("click", function(){ startGame(); });
+$("winSetupBtn").addEventListener("click", function(){
+  $("winOverlay").classList.remove("show");
+  $("setupOverlay").classList.add("show");
+});
+$("newBtn").addEventListener("click", function(){ $("setupOverlay").classList.add("show"); });
+$("rulesBtn").addEventListener("click", function(){ $("rulesOverlay").classList.add("show"); });
+$("setupRulesBtn").addEventListener("click", function(){ $("rulesOverlay").classList.add("show"); });
+$("closeRulesBtn").addEventListener("click", function(){ $("rulesOverlay").classList.remove("show"); });
+$("rollBtn").addEventListener("click", onRollClick);
+$("soundBtn").addEventListener("click", function(){
+  state.sound = !state.sound;
+  $("soundBtn").textContent = state.sound ? "الصوت: يعمل" : "الصوت: صامت";
+  if(state.sound) tone(880,.1,"sine",.08);
+});
+document.querySelectorAll(".overlay").forEach(function(ov){
+  ov.addEventListener("click", function(e){
+    if(e.target === ov && ov.id !== "setupOverlay" && state.started) ov.classList.remove("show");
+  });
+});
+
+/* preview board behind setup */
+buildBoard();
+(function preview(){
+  state.players = [];
+  pawnLayer.innerHTML = "";
+  for(var i=0;i<4;i++){
+    var p = { id:i, name: i===0?"أنت":BOT_NAMES[i], colorIdx:i, isBot:i>0,
+      x:STARTS[i].x, y:STARTS[i].y, start:{x:STARTS[i].x,y:STARTS[i].y},
+      score:0, shield:false, el:null };
+    var el = document.createElement("div");
+    el.className = "pawn";
+    el.style.setProperty("--pc", COLORS[i].main);
+    el.innerHTML = '<span class="ring"></span><span class="shieldring"></span><div class="inner">'+boatSVG(COLORS[i])+'</div>';
+    pawnLayer.appendChild(el);
+    p.el = el;
+    state.players.push(p);
+  }
+  state.pearls = {}; state.star = null;
+  for(var j=0;j<6;j++) spawnPearl();
+  spawnStar();
+  setHint("اختر إعداداتك واضغط <b>ابدأ الإبحار</b>.");
+  render();
+})();
+})();
+</script>
+</body>
+</html>
